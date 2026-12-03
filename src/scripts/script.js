@@ -3,6 +3,7 @@ const inputtwo = document.getElementById("number");
 const resultado = document.getElementById("resultado");
 const button = document.getElementById("calcular");
 const operation = document.getElementById("operation");
+const moveup = document.getElementById("up");
 
 Start();
 
@@ -38,6 +39,19 @@ button.addEventListener("click", () => {
     localStorage.setItem("resultado", resultado.textContent);
     localStorage.setItem("op", op);
 });
+
+moveup.addEventListener("click", () => {
+    const valorActual = resultado.textContent?.trim() || "";
+    
+    if (valorActual !== "" && !isNaN(valorActual)) {
+        inputone.value = valorActual;
+        localStorage.setItem("value-1", Number(valorActual));
+    }
+
+    resultado.textContent = "RESULTADO";
+    localStorage.setItem("resultado", "RESULTADO");
+});
+
 
 function Start() {
     inputone.value = localStorage.getItem("value-1") || "";
